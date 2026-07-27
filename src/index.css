@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --rose-pastel: #ffb6c8;
+  --rouge-profond: #8b1e3f;
+  --blanc: #fff8fb;
+  --dore: #c9a227;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: 'Nunito', system-ui, sans-serif;
+  color: #4a1028;
+  background: #1a0610;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+::selection {
+  background: rgba(255, 143, 171, 0.45);
+  color: #6b1434;
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/20 backdrop-blur-xl border border-white/30 shadow-soft;
+  }
+
+  .glass-strong {
+    @apply bg-white/35 backdrop-blur-2xl border border-white/40 shadow-soft;
+  }
+
+  .section-pad {
+    @apply relative px-4 py-14 sm:py-20 md:px-8 md:py-28;
+  }
+
+  .touch-btn {
+    @apply min-h-[48px] min-w-[48px] touch-manipulation;
+  }
+
+  .golden-text {
+    background: linear-gradient(120deg, #f5e6c8, #c9a227, #ffe8a3, #c9a227);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .romance-gradient {
+    background: linear-gradient(
+      135deg,
+      #fff8fb 0%,
+      #ffe0ec 25%,
+      #ffc2d4 50%,
+      #f7d9a8 75%,
+      #ffe8f0 100%
+    );
+  }
+}
+
+/* Scrollbar douce */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #2a0d18;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff8fab, #8b1e3f);
+  border-radius: 999px;
+}
+
+/* Swiper overrides */
+.swiper-pagination-bullet {
+  background: #ff8fab !important;
+  opacity: 0.5 !important;
+}
+.swiper-pagination-bullet-active {
+  background: #c9a227 !important;
+  opacity: 1 !important;
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+  color: #8b1e3f !important;
+}
